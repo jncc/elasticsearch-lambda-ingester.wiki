@@ -16,7 +16,34 @@ In these examples, replace `beta` with whichever index you're interested in.
 
     /beta/_doc/896f9132-8b1f-44cd-91f3-2423311668f2
 
-*Get a specific doc by ID*
+*Search and return specific fields*
 
-    /beta/_doc/896f9132-8b1f-44cd-91f3-2423311668f2
+    /beta/_search
 
+```
+{
+    "query": {
+        "multi_match" : {
+            "query" : "example",
+            "fields" : ["title", "content"]
+        }
+    },
+    "_source": {
+    	"include": [ "id", "title" ]
+    }
+}
+```
+
+Match on a single field
+```
+{
+    "query": {
+        "match" : {
+            "title" : "example"
+        }
+    },
+    "_source": {
+    	"include": [ "id", "title" ]
+    }
+}
+```
