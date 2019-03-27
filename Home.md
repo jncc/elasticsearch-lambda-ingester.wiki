@@ -16,7 +16,7 @@ In these examples, replace `beta` with whichever index you're interested in.
 
     GET    /beta/_search
 
-*Return specific fields.* 
+*Return specific fields.*
 
 ```
 POST    /beta/_search
@@ -31,12 +31,20 @@ POST    /beta/_search
 
 The `_source` property says what to return. You can either `include` just the fields you want, or simply `exclude` the big fields, as shown (it doesn't really make sense to do both).
 
-*Search and return specific fields.*  Find the string "example" in the `title` and `content` fields and return certain fields.
+By default the first ten hits are returned. To skip 100 hits and take the next 100 (paging):
+
+```
+{
+    ...
+    "size": 100,
+    "from": 100
+}
+```
+
+**Search specific fields.**  Find the string "example" in the `title` and `content` fields.
 
 
 ```
-POST    /beta/_search
-
 {
     "query": {
         "multi_match" : {
@@ -44,9 +52,7 @@ POST    /beta/_search
             "fields" : ["title", "content"]
         }
     },
-    "_source": {
-  	"exclude": [ "content" , "file_base64" ]
-    }
+    ...
 }
 ```
 
