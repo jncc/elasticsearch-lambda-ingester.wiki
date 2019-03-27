@@ -16,11 +16,27 @@ In these examples, replace `beta` with whichever index you're interested in.
 
     GET    /beta/_search
 
-*Search and return specific fields.*  Find the string "example" in the `title` and `content` fields and return certain fields.
-
-    POST    /beta/_search
+*Return specific fields.* 
 
 ```
+POST    /beta/_search
+
+{
+    "_source": {
+    	"include": [ "id", "title" ],
+    	"exclude": [ "content" , "file_base64" ]
+    }
+}
+```
+
+The `_source` property says what to return. You can either `include` just the fields you want, or simply `exclude` the big fields, as shown (it doesn't really make sense to do both).
+
+*Search and return specific fields.*  Find the string "example" in the `title` and `content` fields and return certain fields.
+
+
+```
+POST    /beta/_search
+
 {
     "query": {
         "multi_match" : {
@@ -29,13 +45,11 @@ In these examples, replace `beta` with whichever index you're interested in.
         }
     },
     "_source": {
-    	"include": [ "id", "title" ],
   	"exclude": [ "content" , "file_base64" ]
     }
 }
 ```
 
-The `_source` property says what to return. You can either `include` just the fields you want, or simply `exclude` the big fields as shown (it doesn't really make sense to do both).
 
 Match on a single field
 ```
