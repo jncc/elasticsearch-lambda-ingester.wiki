@@ -6,19 +6,19 @@ In these examples, replace `beta` with whichever index you're interested in.
 
 (Look at `all > indexing > index_total` for the **document count**.)
 
-    /beta/_stats 
-
-*Get all the docs* (A search with no criteria, at least. WARNING: Don't use on a real index. Postman will currently hang a large response.)
-
-    /beta/_search
+    GET    /beta/_stats 
 
 *Get a specific doc by ID*
 
-    /beta/_doc/896f9132-8b1f-44cd-91f3-2423311668f2
+    GET    /beta/_doc/896f9132-8b1f-44cd-91f3-2423311668f2
 
-*Search and return specific fields*
+*Get all the docs.* (A search with no criteria, at least.  WARNING: Don't use on a real index. Postman will currently hang a large response.)
 
-    /beta/_search
+    GET    /beta/_search
+
+*Search and return specific fields.*  Find the string "example" in the `title` and `content` fields and return certain fields.
+
+    POST    /beta/_search
 
 ```
 {
@@ -29,10 +29,13 @@ In these examples, replace `beta` with whichever index you're interested in.
         }
     },
     "_source": {
-    	"include": [ "id", "title" ]
+    	"include": [ "id", "title" ],
+  	"exclude": [ "content" , "file_base64" ]
     }
 }
 ```
+
+The `_source` property says what to return. You can either `include` just the fields you want, or simply `exclude` the big fields as shown (it doesn't really make sense to do both).
 
 Match on a single field
 ```
